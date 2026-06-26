@@ -117,7 +117,6 @@ let chatHistory = [
     }
 ];
 
-// Unpredictable maternal background status loop
 const liveStatuses = [
     "Status: Cleaning the house aggressively...",
     "Status: Slicing apples with extreme attitude...",
@@ -152,9 +151,8 @@ async function sendMessage() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
-                messages: chatHistory, 
-                model: 'llama', 
-                code: 'beast'
+                messages: chatHistory
+                // Removed the broken model parameter entirely so it uses the standard working brain
             })
         });
 
@@ -162,7 +160,6 @@ async function sendMessage() {
         typingDiv.remove();
 
         if (replyText && replyText.trim().length > 0) {
-            // Unpredictable 10% chance she snaps into pure ALL-CAPS screaming mode
             if (Math.random() > 0.90) {
                 replyText = replyText.toUpperCase() + "!!!";
             }
@@ -174,7 +171,6 @@ async function sendMessage() {
 
     } catch (error) {
         typingDiv.remove();
-        // Instant dynamic local fallback if the server slows down
         let backup = "Aiya! My phone has no network! What is this nonsense you are saying '" + userText + "'? Go drink warm water and study right now!";
         appendMessage(backup, 'mum');
     }
